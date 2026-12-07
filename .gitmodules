@@ -1,0 +1,6 @@
+[submodule "Feature-Toggle-backend"]
+	path = Feature-Toggle-backend
+	url = https://github.com/SferaOne/Feature-Toggle-backend.git
+[submodule "Feature-Toggle-frontend"]
+	path = Feature-Toggle-frontend
+	url = https://github.com/SferaOne/Feature-Toggle-frontend.git
