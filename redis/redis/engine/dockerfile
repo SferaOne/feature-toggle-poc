@@ -1,0 +1,9 @@
+FROM redis:7-alpine AS base
+
+RUN apk add --no-cache tzdata
+ENV TZ=Europe/Moscow
+
+EXPOSE 6379
+
+FROM base AS develop
+RUN apk add mc

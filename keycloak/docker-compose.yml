@@ -1,0 +1,30 @@
+# deployments/docker-compose.yml
+#version: '3.8'
+
+services:
+  keycloak:
+    build:
+      dockerfile: ./vm/dockerfile
+      target: develop
+      context: .
+    container_name: keycloak
+    environment:
+      KC_DB: postgres
+      KC_DB_DRIVER: org.postgresql.Driver
+      KC_DB_USERNAME: postgres
+      KC_DB_PASSWORD: postgres
+      KC_DB_SCHEMA: public
+      KC_DB_URL: jdbc:postgresql://172.18.0.1:7678/keycloak
+      KC_BOOTSTRAP_ADMIN_USERNAME: postgres
+      KC_BOOTSTRAP_ADMIN_PASSWORD: postgres
+    ports:
+      - "8155:8080"
+    networks:
+      - postgres
+
+networks:
+  postgres:
+    external: true
+    name: tramis_db_default
+
+

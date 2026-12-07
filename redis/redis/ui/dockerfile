@@ -1,0 +1,8 @@
+FROM redis/redisinsight:latest AS base
+#RUN apk add --no-cache tzdata
+#ENV TZ=Europe/Moscow
+
+EXPOSE 5540
+
+FROM base AS develop
+#RUN apk add mc

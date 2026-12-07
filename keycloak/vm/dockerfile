@@ -1,0 +1,5 @@
+FROM keycloak/keycloak:latest AS develop
+
+EXPOSE 8080
+
+CMD ["start-dev"]

@@ -1,0 +1,26 @@
+# docker-compose.yml
+# version: '3.8'
+services:
+  redis-cache:
+    build:
+      dockerfile: ./redis/engine/dockerfile
+      target: develop
+      context: .
+    container_name: ${APP_NAME:-app}-${APP_ENV:-dev}-redis
+    ports:
+      - ${CACHE_PORT:-6379}:6379
+    volumes:
+      - ./redis-cache.conf:/usr/local/etc/redis/redis.conf
+    command: redis-server /usr/local/etc/redis/redis.conf
+  redisinsight:
+    build:
+      dockerfile: ./redis/ui/dockerfile
+      target: develop
+      context: .
+    container_name: ${APP_NAME:-app}-${APP_ENV:-dev}-redis-ui
+    ports:
+      - ${UI_PORT:-5540}:5540
+    volumes:
+      - ${UI_DATA:-./app/redis/ui}:/data
+    depends_on:
+      - redis-cache
