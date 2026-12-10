@@ -2,6 +2,12 @@
 
 Четыре отдельных компонента: **Camel Registry**, **Java Client Library**, **Demo Spring Boot Service**, **Nuxt 4 UI**. Контракт: `OFF / COHORT / ON`, когорта через глобальную роль `early_access`, без `scope_depts` в MVP.
 
+Режимы запуска, подключение существующего realm и работа с внешними ролями описаны в [руководстве по SSO](Feature-Toggle-backend/docs/KEYCLOAK.md#как-переключить-режим).
+
+## Локальная проверка без Keycloak
+
+Для Registry и Shipping Quote задайте `FEATURE_TOGGLE_SSO_ENABLED=false`, для Nuxt — `NUXT_PUBLIC_SSO_ENABLED=false`. В этом режиме HTTP API работают без токена. Запускайте их на loopback и используйте тестовые данные. При обычном запуске SSO включён. [Команды запуска и проверка пилота](Feature-Toggle-backend/docs/KEYCLOAK.md#локальный-режим-без-keycloak)
+
 ## Запуск
 
 Требуются Docker Engine с Compose v2 и доступ к Docker Hub/Maven Central/npm registry при первой сборке.
