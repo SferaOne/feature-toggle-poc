@@ -21,11 +21,12 @@ docker compose up -d --build
 | Компонент | URL |
 |---|---|
 | Nuxt UI | http://localhost:3000 |
-| Registry Swagger UI | http://localhost:8081/swagger-ui/index.html |
-| Registry OpenAPI YAML | http://localhost:8081/openapi.yaml |
-| Registry REST | http://localhost:8081/api/v1/features |
-| Demo Swagger UI | http://localhost:8082/swagger-ui/index.html |
-| Demo evaluation | http://localhost:8082/api/demo/evaluate?feature=policy.new-editor&earlyAccess=true |
+| Registry Swagger UI | http://localhost:8170/swagger-ui/index.html |
+| Registry OpenAPI YAML | http://localhost:8170/openapi.yaml |
+| Registry REST | http://localhost:8170/api/v1/features |
+| Demo Swagger UI | http://localhost:8171/swagger-ui/index.html |
+| Demo evaluation | http://localhost:8171/api/demo/evaluate?feature=policy.new-editor&earlyAccess=true |
+| Shipping Quote App Swagger UI | http://localhost:8172/swagger-ui/index.html |
 | PostgreSQL 17 (host) | localhost:5433, `feature/feature`, база `feature_flags` |
 | Redis 7 (host) | localhost:6379 |
 
@@ -71,26 +72,43 @@ gradle :client:test :registry:bootJar :demo:bootJar
 
 ```bash
 # Список
-curl -s http://localhost:8081/api/v1/features
+curl -s http://localhost:8170/api/v1/features
 
 # Создать
-curl -i -X POST http://localhost:8081/api/v1/features \
+curl -i -X POST http://localhost:8170/api/v1/features \
   -H 'Content-Type: application/json' \
   -d '{"key":"policy.new-view","description":"Новый просмотр полиса","state":"COHORT"}'
 
 # Изменить
-curl -i -X PUT http://localhost:8081/api/v1/features/policy.new-view \
+curl -i -X PUT http://localhost:8170/api/v1/features/policy.new-view \
   -H 'Content-Type: application/json' \
   -d '{"description":"Новый просмотр полиса","state":"ON"}'
 
 # Проверить клиентскую библиотеку через отдельный Demo Service
-curl -s 'http://localhost:8082/api/demo/evaluate?feature=policy.new-view&earlyAccess=true'
+curl -s 'http://localhost:8171/api/demo/evaluate?feature=policy.new-view&earlyAccess=true'
 
 # История
-curl -s http://localhost:8081/api/v1/features/policy.new-view/history
+curl -s http://localhost:8170/api/v1/features/policy.new-view/history
 
 # Архивировать: в Redis запишется OFF
-curl -i -X DELETE http://localhost:8081/api/v1/features/policy.new-view
+curl -i -X DELETE http://localhost:8170/api/v1/features/policy.new-view
+
+----------------------------
+# Примеры для Shipment Quote App представлены для отключенного keycloak и эмуляции наличия/отсутвия роль early-access в пользовательском контексте.
+
+# Проверка работы Shipment Quote App, отработает новая функциональность под feature toogle
+curl -X 'POST' \
+  'http://127.0.0.1:8172/api/quotes?earlyAccess=true' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{"zone":"CITY","weightGrams":1500}'
+
+# Проверка работы Shipment Quote App, отработает старая функциональность под feature toogle
+curl -X 'POST' \
+  'http://127.0.0.1:8172/api/quotes?earlyAccess=false' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{"zone":"CITY","weightGrams":1500}'
 ```
 
 ## Redis и согласованность
